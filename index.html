@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رسالة رومانسية ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  direction: rtl;
+  color: white;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+.login, .card {
+  background: rgba(0,0,0,0.65);
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  width: 90%;
+  max-width: 500px;
+  margin: 40px auto;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.card { display: none; }
+
+h1 { color: #ffb3c1; }
+
+#cardContent {
+  max-height: 50vh;
+  overflow-y: auto;
+  text-align: justify;
+  margin-bottom: 15px;
+}
+
+p {
+  font-size: 18px;
+  line-height: 2;
+  margin-bottom: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  margin-top: 15px;
+  font-size: 16px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover { background: #ff1e4d; }
+
+#surprise, #imageBox { display: none; margin-top: 15px; }
+
+#countdown { margin-top: 15px; color: #ffd6e0; font-size: 16px; }
+
+.heart {
+  position: absolute;
+  color: #ff4d6d;
+  font-size: 20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-10vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="login" id="login">
+  <h2>دخول خاص 💗</h2>
+  <input type="password" id="password" placeholder="كلمة السر">
+  <button onclick="check()">دخول</button>
+</div>
+
+<div class="card" id="card">
+  <h1>حبوووووبتي♥️</h1>
+  <div id="cardContent"></div>
+  <div id="countdown"></div>
+  <button onclick="showSurprise()">مفاجأه ❤️</button>
+  <div id="surprise">
+    قلبي اختارك من غير تردد وانتي أحلى حكايه عشتها بحبك من كل قلبي
+  </div>
+  <button onclick="showImage()">صوره 💞</button>
+  <div id="imageBox">
+    <img src="https://i.ibb.co/8DVvXZtD/IMG-20251126-WA0012.jpg" style="width:100%;border-radius:15px">
+  </div>
+</div>
+
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-slowmotion.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const paragraphs = [
+  "يا أجمل ملاك في حياتي وجودك معايا بيخليني أحس بالدفء والحنان كل يوم",
+  "لما بشوف ضحكتك بحس إن كل التعب بيروح وكل هم بيختفي كل ثانية معاك بتحسني بالسعادة وبحبك يزيد",
+  "قلبي ما بيتوقفش عن التفكير فيكي صوتك أغنيتي ووجودك هو نوري لما بكون بعيد عنك بفكر في عيونك وبضحكتك وبكل لحظه قضيناها سوا",
+  "انتي حلمي اللي اتحقق بحس إنك نصي التاني واللي بيكملني بكل معنى الكلمه",
+  "كل يوم بفتكر حكايتنا وببتسم وكل لحظه بتمر معانا بزيد حبي ليكي انتي سبب وجودي وسبب فرحتي",
+  "كل ثانية معاك هي أمان وفرح وكل كلمة منك هي سحر وحنيه وكل لمسه منك بتطمن قلبي وبهديني"
+];
+
+let currentPara = 0;
+const cardContent = document.getElementById("cardContent");
+
+function typeParagraph(text, callback) {
+  const p = document.createElement("p");
+  cardContent.appendChild(p);
+  let i = 0;
+  function type() {
+    if(i < text.length) {
+      p.textContent += text[i];
+      i++;
+      cardContent.scrollTop = cardContent.scrollHeight;
+      setTimeout(type, 50);
+    } else if(callback) callback();
+  }
+  type();
+}
+
+function showNextAuto() {
+  if(currentPara < paragraphs.length) {
+    typeParagraph(paragraphs[currentPara], () => {
+      currentPara++;
+      setTimeout(showNextAuto, 1000);
+    });
+  }
+}
+
+function check() {
+  if (document.getElementById("password").value === "rahma") {
+    login.style.display = "none";
+    card.style.display = "block";
+    music.play();
+    showNextAuto();
+  } else alert("كلمة السر غلط");
+}
+
+function showSurprise() { surprise.style.display = "block"; }
+function showImage() { imageBox.style.display = "block"; }
+
+const target = new Date("2026-01-01").getTime();
+setInterval(() => {
+  const now = new Date().getTime();
+  const diff = target - now;
+  if (diff > 0) {
+    const d = Math.floor(diff / (1000*60*60*24));
+    document.getElementById("countdown").innerHTML = "فاضل " + d + " يوم على لحظه مميزه 💗";
+  }
+}, 1000);
+
+setInterval(() => {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 500);
+</script>
+
+</body>
+</html>
